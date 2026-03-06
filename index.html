@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h3>Ingrese placas (separadas por coma o salto de línea):</h3>
+    <textarea id="placas" rows="10" style="width: 350px; resize: vertical;" placeholder="Ej:&#10;XYZ1234&#10;AAZ1234&#10;EIO5678"></textarea>
+    <br><br>
+    <button onclick="validar()">Validar</button>
+    <pre id="resultado"></pre>
+
+    <script>
+        async function validar() {
+            let input = document.getElementById("placas").value;
+            let placas = input.split(/[,\n]+/).map(p => p.trim()).filter(p => p !== "");
+            let res = await fetch("/validar", {
+                method: "POST", 
+                body: JSON.stringify({Placas: placas})
+            });
+            let data = await res.json();
+            document.getElementById("resultado").innerText = JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+</html>
